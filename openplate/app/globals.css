@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ── OpenPlate Dark Premium Theme ── */
+
+@theme inline {
+  /* Font stacks */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Background & surface */
+  --color-background: #09090b;
+  --color-foreground: #f0f0f2;
+  --color-card: #131316;
+  --color-card-foreground: #f0f0f2;
+  --color-popover: #131316;
+  --color-popover-foreground: #f0f0f2;
+
+  /* Muted surfaces */
+  --color-muted: #1e1e22;
+  --color-muted-foreground: #8a8a92;
+
+  /* Borders & inputs */
+  --color-border: #23232a;
+  --color-input: #23232a;
+  --color-ring: #d4742c;
+
+  /* Accent — warm amber, restrained */
+  --color-accent: #d4742c;
+  --color-accent-foreground: #09090b;
+
+  /* Primary — warm but premium */
+  --color-primary: #e8872a;
+  --color-primary-foreground: #09090b;
+
+  /* Secondary — subtle neutral */
+  --color-secondary: #1e1e22;
+  --color-secondary-foreground: #f0f0f2;
+
+  /* Destructive */
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #f0f0f2;
+
+  /* Functional */
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+
+  /* Radius system */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ── Base resets ── */
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography utilities ── */
+
+.text-event-header {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 1024px) {
+  .text-event-header {
+    font-size: 3.5rem;
+  }
+}
+
+.text-section-header {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.text-metric-number {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.text-metadata {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-muted-foreground);
+}
+
+/* ── Card hover lift ── */
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Sponsor ticker animation ── */
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+/* ── Skeleton shimmer ── */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 25%,
+    #2a2a30 50%,
+    var(--color-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ── Scrollbar styling ── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}

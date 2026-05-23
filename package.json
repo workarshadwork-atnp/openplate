@@ -1,0 +1,11 @@
+{
+  "name": "openplate-repo-root",
+  "private": true,
+  "description": "Run scripts from this folder; the Next.js app lives in ./openplate",
+  "scripts": {
+    "dev": "npm run dev --prefix ./openplate",
+    "build": "npm run build --prefix ./openplate",
+    "start": "npm run start --prefix ./openplate",
+    "lint": "npm run lint --prefix ./openplate"
+  }
+}
